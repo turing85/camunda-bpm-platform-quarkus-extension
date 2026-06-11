@@ -22,6 +22,7 @@ import io.quarkus.arc.deployment.AdditionalBeanBuildItem;
 import io.quarkus.arc.deployment.BeanContainerBuildItem;
 import io.quarkus.arc.deployment.ContextRegistrationPhaseBuildItem;
 import io.quarkus.arc.deployment.ContextRegistrationPhaseBuildItem.ContextConfiguratorBuildItem;
+import io.quarkus.arc.deployment.KnownCompatibleBeanArchiveBuildItem;
 import io.quarkus.arc.deployment.UnremovableBeanBuildItem;
 import io.quarkus.arc.runtime.BeanContainer;
 import io.quarkus.deployment.annotations.BuildProducer;
@@ -82,6 +83,15 @@ public class CamundaEngineProcessor {
                 ProcessVariables.class,
                 ProcessVariableMap.class
             ).build());
+  }
+
+  @BuildStep
+  protected void knownBeanArchives(BuildProducer<KnownCompatibleBeanArchiveBuildItem> knownBeanARchiveProducr) {
+    knownBeanARchiveProducr.produce(
+        KnownCompatibleBeanArchiveBuildItem.builder("org.camunda.bpm", "camunda-engine-cdi-jakarta")
+            .setClassifier("tests-quarkus")
+            .addReason(KnownCompatibleBeanArchiveBuildItem.Reason.SPECIALIZES_ANNOTATION)
+            .build());
   }
 
   @BuildStep
