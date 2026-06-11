@@ -91,7 +91,7 @@ public class ProgrammaticBeanLookupTest {
   }
 
   @Dependent
-  @Specializes
+  @Alternative
   public static class SpecializedTestBean extends TestBean {
   }
 

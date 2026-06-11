@@ -15,6 +15,10 @@
 
   <packaging>pom</packaging>
 
+  <properties>
+    <version.quarkus>3.33.2</version.quarkus>
+  </properties>
+
   <description>
     Note: 7.24.0 is the last community edition release published on Maven Central. This library will not receive any new versions or releases. However, if you are interested in extended maintenance you could look into our enterprise edition. Get in touch with us: https://camunda.com/contact/
   </description>
@@ -25,6 +29,13 @@
         <groupId>io.quarkus</groupId>
         <artifactId>quarkus-bom</artifactId>
         <version>${version.quarkus}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.camunda.bpm</groupId>
+        <artifactId>camunda-bom</artifactId>
+        <version>7.24.0</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>

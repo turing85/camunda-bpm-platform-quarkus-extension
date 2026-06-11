@@ -45,6 +45,12 @@ import org.eclipse.microprofile.context.ManagedExecutor;
 @Recorder
 public class CamundaEngineRecorder {
 
+  private final RuntimeValue<CamundaEngineConfig> config;
+
+  public CamundaEngineRecorder(RuntimeValue<CamundaEngineConfig> config) {
+    this.config = config;
+  }
+
   public void configureProcessEngineCdiBeans(BeanContainer beanContainer) {
 
     if (BeanManagerLookup.localInstance == null) {
@@ -52,17 +58,16 @@ public class CamundaEngineRecorder {
     }
   }
 
-  public RuntimeValue<ProcessEngineConfigurationImpl> createProcessEngineConfiguration(BeanContainer beanContainer,
-                                                                                       CamundaEngineConfig config) {
+  public RuntimeValue<ProcessEngineConfigurationImpl> createProcessEngineConfiguration(BeanContainer beanContainer) {
 
     QuarkusProcessEngineConfiguration configuration = getBeanFromContainer(QuarkusProcessEngineConfiguration.class,
         beanContainer);
 
     // apply properties from config before any other configuration.
-    PropertyHelper.applyProperties(configuration, config.genericConfig(), PropertyHelper.KEBAB_CASE);
+    PropertyHelper.applyProperties(configuration, config.getValue().genericConfig(), PropertyHelper.KEBAB_CASE);
 
     if (configuration.getDataSource() == null) {
-      String datasource = config.datasource().orElse(DEFAULT_DATASOURCE_NAME);
+      String datasource = config.getValue().datasource().orElse(DEFAULT_DATASOURCE_NAME);
       configuration.setDataSource(DataSources.fromName(datasource));
     }
 
@@ -73,7 +78,7 @@ public class CamundaEngineRecorder {
     // configure job executor,
     // if not already configured by a custom configuration
     if (configuration.getJobExecutor() == null) {
-      configureJobExecutor(configuration, config);
+      configureJobExecutor(configuration, config.getValue());
     }
 
     configureCdiEventBridge(configuration);
